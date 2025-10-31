@@ -17,7 +17,7 @@ public interface CategoryRepository extends JpaRepository<Category, Long> {
             "JOIN products b ON c.id = b.category_id " +
             "JOIN order_details od ON b.id = od.product_id " +
             "JOIN orders o ON od.order_id = o.id " +
-            "WHERE MONTH(o.create_date) = :month " +
+            "WHERE EXTRACT(MONTH FROM o.create_date) = :month " +
             "GROUP BY c.name " +
             "ORDER BY total_revenue " +
             "DESC " +

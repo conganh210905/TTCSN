@@ -1,13 +1,16 @@
 package com.thuc.giadung.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.vladmihalcea.hibernate.type.json.JsonBinaryType;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.Type;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.util.Date;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 
 @Getter
@@ -15,7 +18,6 @@ import java.util.Set;
 @Entity
 @Table(name = "products")
 public class Product extends AbstractBase {
-
 
     @Column(name = "title")
     private String title;
@@ -50,7 +52,7 @@ public class Product extends AbstractBase {
     private Integer weight;
 
     @Lob
-    @Column(nullable = false, length = 1000)
+    @Column(nullable = false)
     private String description;
 
     @Column(name = "cover_image")
@@ -61,6 +63,11 @@ public class Product extends AbstractBase {
 
     @Column(name = "total_revenue")
     private Double totalRevenue;
+
+    @Type(JsonBinaryType.class)
+    @Column(name = "extra_data", columnDefinition = "jsonb")
+    @Basic(fetch = FetchType.LAZY)
+    private Map<String, Object> extraData;
 
     @JsonIgnore
     @ManyToMany(mappedBy = "favoriteProducts", fetch = FetchType.EAGER)

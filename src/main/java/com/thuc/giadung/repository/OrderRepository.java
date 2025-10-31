@@ -19,7 +19,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
 
     List<Order> findTop10ByOrderByCreatedAtDesc();
 
-    @Query("SELECT SUM(o.totalPrice) FROM Order o where  o.status = 'DELIVERING'")
+    @Query(value = "SELECT SUM(o.total_price) FROM orders o WHERE o.status = 'DELIVERING'", nativeQuery = true)
     BigDecimal sumTotalPrice();
 
     Optional<Order> findByVnpTxnRef(String vnpTxnRef);

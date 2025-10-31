@@ -55,18 +55,18 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     @Query(value = "SELECT b.title, SUM(od.price * od.quantity) AS total_revenue FROM products b " +
             "JOIN order_details od ON b.id = od.product_id " +
             "JOIN orders o ON od.order_id = o.id " +
-            "WHERE MONTH(o.create_date) = :month " +
+            "WHERE EXTRACT(MONTH FROM o.create_date) = :month " +
             "GROUP BY b.title " +
             "ORDER BY total_revenue " +
             "DESC " +
             "LIMIT 10", nativeQuery = true)
     List<Object[]> findTop10BestSellerByMonth(@Param("month") int month);
 
-    @Query("SELECT MONTH(od.createdAt) AS month, SUM(od.totalPrice) AS totalRevenue " +
-            "FROM Order od " +
-            "WHERE YEAR(od.createdAt) = :year " +
-            "GROUP BY MONTH(od.createdAt) " +
-            "ORDER BY MONTH(od.createdAt)")
+    @Query(value = "SELECT EXTRACT(MONTH FROM od.create_date) AS month, SUM(od.total_price) AS totalRevenue " +
+            "FROM orders od " +
+            "WHERE EXTRACT(YEAR FROM od.create_date) = :year " +
+            "GROUP BY EXTRACT(MONTH FROM od.create_date) " +
+            "ORDER BY EXTRACT(MONTH FROM od.create_date)", nativeQuery = true)
     List<Object[]> findMonthlyRevenue(@Param("year") int year);
 
     List<Product> findTop4ByCategoryIdAndActiveFlag(Long id, boolean b);

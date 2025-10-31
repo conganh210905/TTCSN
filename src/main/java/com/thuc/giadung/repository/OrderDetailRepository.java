@@ -13,7 +13,7 @@ import java.util.List;
 public interface OrderDetailRepository extends JpaRepository<OrderDetail, OrderDetailId> {
     List<OrderDetail> findByOrder(Order order);
 
-    @Query("SELECT od.quantity FROM OrderDetail od WHERE od.order.id = :orderId AND od.product.id = :productId")
+    @Query(value = "SELECT od.quantity FROM order_details od WHERE od.order_id = :orderId AND od.product_id = :productId", nativeQuery = true)
     int findByProductAndOrOrder(Long orderId, Long productId);
 
     List<OrderDetail> findByProductId(long productId);

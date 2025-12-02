@@ -14,8 +14,9 @@ public interface PromotionRepository extends JpaRepository<Promotion, Long> {
 
     Optional<Promotion> findByTitle(String name);
 
-    @Query("SELECT p FROM Promotion p " +
-            "WHERE p.startDate <= CURRENT_DATE AND p.endDate >= CURRENT_DATE " +
-            "ORDER BY ABS(DATEDIFF(CURRENT_DATE, p.startDate)) ASC, p.id ASC")
+    @Query(value = "SELECT * FROM promotions p " +
+            "WHERE p.start_date <= CURRENT_DATE AND p.end_date >= CURRENT_DATE " +
+            "ORDER BY ABS(EXTRACT(DAY FROM (CURRENT_DATE - p.start_date))) ASC, p.id ASC " +
+            "LIMIT 1", nativeQuery = true)
     Promotion findClosestActivePromotion();
 }
